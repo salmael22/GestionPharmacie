@@ -1,0 +1,205 @@
+﻿@{
+    ViewData["Title"] = "Accueil - Pharma-MAX";
+}
+
+<style>
+    .hero-section {
+        background: linear-gradient(135deg, #00C853 0%, #0099CC 100%);
+        color: white;
+        padding: 80px 0;
+        border-radius: 15px;
+        margin-bottom: 50px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .hero-section h1 {
+        font-size: 3rem;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    .hero-section p {
+        font-size: 1.3rem;
+        opacity: 0.95;
+    }
+
+    .module-card {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        text-align: center;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s;
+        height: 100%;
+        border: 2px solid transparent;
+    }
+
+    .module-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        border-color: #00C853;
+    }
+
+    .module-icon {
+        font-size: 4rem;
+        margin-bottom: 20px;
+        display: block;
+    }
+
+    .module-card h3 {
+        font-size: 1.5rem;
+        font-weight: bold;
+        margin-bottom: 15px;
+        color: #333;
+    }
+
+    .module-card p {
+        color: #666;
+        margin-bottom: 20px;
+        font-size: 0.95rem;
+    }
+
+    .btn-module {
+        background: linear-gradient(135deg, #00C853 0%, #0099CC 100%);
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 25px;
+        font-weight: 600;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .btn-module:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(0, 200, 83, 0.3);
+        color: white;
+    }
+
+    .stats-section {
+        background: #f8f9fa;
+        padding: 40px 0;
+        border-radius: 15px;
+        margin-top: 50px;
+    }
+
+    .stat-item {
+        text-align: center;
+        padding: 20px;
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: #00C853;
+    }
+
+    .stat-label {
+        color: #666;
+        font-size: 1rem;
+    }
+</style>
+
+<div class="container mt-4">
+    <!-- Hero Section -->
+    <div class="hero-section text-center">
+        <h1>💊 Bienvenue sur Pharma-MAX</h1>
+        <p>Votre solution complète de gestion de pharmacie</p>
+        <p class="mb-0">Simple. Efficace. Professionnel.</p>
+    </div>
+
+    <!-- Modules -->
+    <h2 class="text-center mb-5">Nos Modules</h2>
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="module-card">
+                <span class="module-icon">💊</span>
+                <h3>Médicaments</h3>
+                <p>Gérez votre inventaire complet avec suivi des stocks et alertes d'expiration</p>
+                <a asp-controller="Medicaments" asp-action="Index" class="btn-module">
+                    Accéder
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="module-card">
+                <span class="module-icon">🚛</span>
+                <h3>Fournisseurs</h3>
+                <p>Centralisez vos contacts et historiques d'achats avec vos fournisseurs</p>
+                <a asp-controller="Fournisseurs" asp-action="Index" class="btn-module">
+                    Accéder
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="module-card">
+                <span class="module-icon">💰</span>
+                <h3>Ventes</h3>
+                <p>Enregistrez et suivez toutes vos transactions de vente en temps réel</p>
+                <a asp-controller="Ventes" asp-action="Index" class="btn-module">
+                    Accéder
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="module-card">
+                <span class="module-icon">📥</span>
+                <h3>Réceptions</h3>
+                <p>Gérez les réceptions de marchandises et mettez à jour votre stock</p>
+                <a asp-controller="Receptions" asp-action="Index" class="btn-module">
+                    Accéder
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="module-card">
+                <span class="module-icon">📊</span>
+                <h3>Dashboard</h3>
+                <p>Visualisez vos statistiques et performances en un coup d'œil</p>
+                <a asp-controller="Dashboard" asp-action="Index" class="btn-module">
+                    Accéder
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="module-card">
+                <span class="module-icon">⚙️</span>
+                <h3>Paramètres</h3>
+                <p>Configurez votre application selon vos besoins spécifiques</p>
+                <a asp-controller="Home" asp-action="Privacy" class="btn-module">
+                    Accéder
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="stats-section">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Sécurisé</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Disponible</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-item">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Évolutif</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

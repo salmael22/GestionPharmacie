@@ -1,0 +1,74 @@
+﻿@model IEnumerable<GestionPharmacie.Models.Fournisseur>
+
+@{
+    ViewData["Title"] = "Liste des Fournisseurs";
+}
+
+<div class="container mt-5">
+    <h1 class="text-primary border-bottom pb-2">Gestion des Fournisseurs</h1>
+    <p class="lead">Liste complète des fournisseurs enregistrés dans le système.</p>
+
+    <div class="mb-4">
+        <a asp-action="Create" class="btn btn-success btn-lg">
+            <i class="bi bi-plus-circle"></i> Ajouter un Nouveau Fournisseur
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-hover table-striped mb-0">
+                <thead class="bg-light">
+                    <tr>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Nom)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Telephone)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Email)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Adresse)
+                        </th>
+                        <th class="text-center" style="width: 200px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Nom)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Telephone)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Email)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Adresse)
+                            </td>
+                            <td class="text-center text-nowrap">
+
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning me-1" title="Modifier le fournisseur">
+                                    <i class="bi bi-pencil"></i> Modifier
+                                </a>
+
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info text-white me-1" title="Voir les détails">
+                                    <i class="bi bi-eye"></i> Détails
+                                </a>
+
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger" title="Supprimer le fournisseur">
+                                    <i class="bi bi-trash"></i> Supprimer
+                                </a>
+
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

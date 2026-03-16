@@ -1,0 +1,67 @@
+﻿@model GestionPharmacie.Models.Fournisseur
+@{
+    ViewData["Title"] = "Ajouter un Nouveau Fournisseur";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Créer un Nouveau Fournisseur</h1>
+        <a asp-action="Index" class="btn btn-secondary">
+            ← Retour à la Liste
+        </a>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Détails du Fournisseur</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Nom" class="form-label fw-bold"></label>
+                            <input asp-for="Nom" class="form-control" placeholder="Nom du fournisseur" />
+                            <span asp-validation-for="Nom" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Telephone" class="form-label fw-bold"></label>
+                            <input asp-for="Telephone" class="form-control" placeholder="Ex: 0612345678" />
+                            <span asp-validation-for="Telephone" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label fw-bold"></label>
+                            <input asp-for="Email" class="form-control" type="email" placeholder="email@exemple.com" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Adresse" class="form-label fw-bold"></label>
+                            <input asp-for="Adresse" class="form-control" placeholder="Adresse complète" />
+                            <span asp-validation-for="Adresse" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-success flex-fill">
+                                ✓ Ajouter le Fournisseur
+                            </button>
+                            <a asp-action="Index" class="btn btn-secondary flex-fill">
+                                ✗ Annuler
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

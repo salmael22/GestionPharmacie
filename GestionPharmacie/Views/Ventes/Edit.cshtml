@@ -1,0 +1,59 @@
+﻿@model GestionPharmacie.Models.Vente
+@{
+    ViewData["Title"] = "Modifier Vente";
+}
+
+<div class="container mt-4">
+    <h1 class="mb-4">✏️ Modifier la Vente</h1>
+    <hr />
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">📋 Informations de la Vente</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Edit">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="mb-3">
+                            <label asp-for="DateVente" class="form-label fw-bold">📅 Date de Vente</label>
+                            <input asp-for="DateVente" class="form-control" type="date" />
+                            <span asp-validation-for="DateVente" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="MontantTotal" class="form-label fw-bold">💰 Montant Total (DH)</label>
+                            <input asp-for="MontantTotal" class="form-control" readonly style="background-color: #f8f9fa;" />
+                            <span asp-validation-for="MontantTotal" class="text-danger"></span>
+                            <small class="text-muted">Ce montant est calculé automatiquement</small>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="NomVendeur" class="form-label fw-bold">👤 Nom du Vendeur</label>
+                            <input asp-for="NomVendeur" class="form-control" placeholder="Entrez le nom du vendeur" />
+                            <span asp-validation-for="NomVendeur" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                💾 Enregistrer les modifications
+                            </button>
+                            <a asp-action="Index" class="btn btn-secondary btn-lg">
+                                ❌ Annuler
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

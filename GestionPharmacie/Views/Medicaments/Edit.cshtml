@@ -1,0 +1,82 @@
+﻿@model GestionPharmacie.Models.Medicament
+
+@{
+    ViewData["Title"] = "Modifier le médicament";
+}
+
+<div class="container my-5">
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-5 text-primary">
+                <i class="bi bi-pencil-square me-3"></i> Modifier la Fiche
+            </h1>
+            <p class="text-muted">Mise à jour des informations pour : **@Model.NomCommercial**</p>
+        </div>
+    </div>
+
+    <hr />
+
+    <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Détails du produit</h4>
+        </div>
+        <div class="card-body">
+
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <form asp-action="Edit">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="mb-3">
+                            <label asp-for="NomCommercial" class="form-label fw-bold"></label>
+                            <input asp-for="NomCommercial" class="form-control form-control-lg" />
+                            <span asp-validation-for="NomCommercial" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Dci" class="form-label"></label>
+                            <input asp-for="Dci" class="form-control" />
+                            <span asp-validation-for="Dci" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="QuantiteStock" class="form-label"></label>
+                            <input asp-for="QuantiteStock" type="number" class="form-control" />
+                            <span asp-validation-for="QuantiteStock" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="PrixVente" class="form-label"></label>
+                            <input asp-for="PrixVente" type="number" step="0.01" class="form-control" />
+                            <span asp-validation-for="PrixVente" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="DatePeremption" class="form-label"></label>
+                            <input asp-for="DatePeremption" type="date" class="form-control" />
+                            <span asp-validation-for="DatePeremption" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between pt-3 mt-4 border-top">
+                            <input type="submit" value="Enregistrer les modifications" class="btn btn-primary btn-lg shadow" />
+                            <a asp-action="Index" class="btn btn-outline-secondary align-self-center">
+                                <i class="bi bi-arrow-left me-1"></i> Annuler et Retour à la Liste
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+}

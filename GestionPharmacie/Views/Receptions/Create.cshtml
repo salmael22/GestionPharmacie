@@ -1,0 +1,190 @@
+﻿@model GestionPharmacie.Models.ViewModels.CreerReceptionViewModel
+@{
+    ViewData["Title"] = "Nouvelle Réception";
+    var fournisseurs = ViewBag.Fournisseurs as List<GestionPharmacie.Models.Fournisseur>;
+    var medicaments = ViewBag.Medicaments as List<GestionPharmacie.Models.Medicament>;
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>📥 Enregistrer une Réception</h1>
+        <a asp-action="Index" class="btn btn-secondary">
+            ← Retour à la Liste
+        </a>
+    </div>
+
+    <div class="alert alert-info">
+        <strong>ℹ️ Comment ça marche :</strong> Remplis ce formulaire quand tu reçois des médicaments d'un fournisseur. Le stock sera automatiquement augmenté.
+    </div>
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @Html.Raw(TempData["ErrorMessage"])
+        </div>
+    }
+
+    @if (fournisseurs == null || !fournisseurs.Any())
+    {
+        <div class="alert alert-warning">
+            <h4>⚠️ Aucun fournisseur trouvé !</h4>
+            <p>Tu dois d'abord créer des fournisseurs.</p>
+            <a asp-controller="Fournisseurs" asp-action="Create" class="btn btn-primary">Ajouter un fournisseur</a>
+        </div>
+    }
+    else if (medicaments == null || !medicaments.Any())
+    {
+        <div class="alert alert-warning">
+            <h4>⚠️ Aucun médicament trouvé !</h4>
+            <p>Tu dois d'abord créer des médicaments.</p>
+            <a asp-controller="Medicaments" asp-action="Create" class="btn btn-primary">Ajouter un médicament</a>
+        </div>
+    }
+    else
+    {
+        <form asp-action="Create" method="post">
+
+            <!-- Informations de base -->
+            <div class="card mb-3">
+                <div class="card-header bg-light">
+                    <h5>📋 Informations de la réception</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label asp-for="DateReception" class="form-label"></label>
+                            <input asp-for="DateReception" class="form-control" type="date" required />
+                            <span asp-validation-for="DateReception" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="FournisseurId" class="form-label"></label>
+                            <select asp-for="FournisseurId" class="form-select" required>
+                                <option value="">-- Sélectionner un fournisseur --</option>
+                                @foreach (var f in fournisseurs)
+                                {
+                                    <option value="@f.Id">@f.Nom - @f.Telephone</option>
+                                }
+                            </select>
+                            <span asp-validation-for="FournisseurId" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="NumeroFacture" class="form-label"></label>
+                            <input asp-for="NumeroFacture" class="form-control" placeholder="Ex: F-2025-0123" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Médicaments reçus -->
+            <div class="card mb-3">
+                <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">🏥 Médicaments reçus</h5>
+                    <button type="button" class="btn btn-success btn-sm" onclick="ajouterLigne()">
+                        ➕ Ajouter
+                    </button>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted"><small>Pour chaque médicament, indique la quantité reçue et le prix d'achat</small></p>
+                    <div id="lignes" style="max-height: 400px; overflow-y: auto;"></div>
+                </div>
+            </div>
+
+            <!-- Total -->
+            <div class="card mb-3 bg-light">
+                <div class="card-body">
+                    <h3 class="text-end">MONTANT TOTAL: <span id="total" class="text-success fw-bold">0.00</span> DH</h3>
+                </div>
+            </div>
+
+            <!-- Boutons - avec margin-bottom pour éviter le chevauchement -->
+            <div class="d-flex gap-2 mb-5 pb-3">
+                <button type="submit" class="btn btn-success btn-lg flex-fill">
+                    💾 Enregistrer la réception
+                </button>
+                <a asp-action="Index" class="btn btn-secondary btn-lg flex-fill">
+                    ❌ Annuler
+                </a>
+            </div>
+        </form>
+    }
+</div>
+
+<script>
+    var cpt = 0;
+    var meds = [
+    @if (medicaments != null)
+    {
+        for (int i = 0; i < medicaments.Count; i++)
+        {
+            var m = medicaments[i];
+            @:{ id: @m.Id, nom: "@Html.Raw(m.NomCommercial.Replace("\"", "\\\""))", stock: @m.QuantiteStock}@(i < medicaments.Count - 1 ? "," : "")
+        }
+    }
+            ];
+
+    function ajouterLigne() {
+        var id = cpt++;
+
+        var opts = '<option value="">-- Choisir --</option>';
+        for (var i = 0; i < meds.length; i++) {
+            opts += '<option value="' + meds[i].id + '">' + meds[i].nom + ' (Stock: ' + meds[i].stock + ')</option>';
+        }
+
+        var html = '<div class="row mb-2 p-3 border rounded" id="L' + id + '">';
+        html += '<div class="col-md-5">';
+        html += '<label class="form-label small fw-bold">Médicament</label>';
+        html += '<select name="MedicamentIds" class="form-select" required>' + opts + '</select>';
+        html += '</div>';
+        html += '<div class="col-md-2">';
+        html += '<label class="form-label small fw-bold">Quantité</label>';
+        html += '<input type="number" name="Quantites" class="form-control" min="1" value="1" onchange="calc()" required />';
+        html += '</div>';
+        html += '<div class="col-md-2">';
+        html += '<label class="form-label small fw-bold">Prix unitaire</label>';
+        html += '<input type="number" name="PrixAchats" class="form-control" min="0" step="0.01" placeholder="0.00" onchange="calc()" required />';
+        html += '</div>';
+        html += '<div class="col-md-2">';
+        html += '<label class="form-label small fw-bold">Sous-total</label>';
+        html += '<input type="text" class="form-control text-center fw-bold" id="ST' + id + '" readonly placeholder="0.00 DH" />';
+        html += '</div>';
+        html += '<div class="col-md-1 d-flex align-items-end">';
+        html += '<button type="button" class="btn btn-danger btn-sm w-100" onclick="supp(' + id + ')">🗑️</button>';
+        html += '</div>';
+        html += '</div>';
+
+        document.getElementById('lignes').insertAdjacentHTML('beforeend', html);
+    }
+
+    function calc() {
+        var tot = 0;
+        var lignes = document.querySelectorAll('[id^="L"]');
+
+        lignes.forEach(function (l) {
+            var qte = parseInt(l.querySelector('input[name="Quantites"]').value) || 0;
+            var prix = parseFloat(l.querySelector('input[name="PrixAchats"]').value) || 0;
+            var st = qte * prix;
+
+            var id = l.id.substring(1);
+            document.getElementById('ST' + id).value = st.toFixed(2) + ' DH';
+
+            tot += st;
+        });
+
+        document.getElementById('total').textContent = tot.toFixed(2);
+    }
+
+    function supp(id) {
+        document.getElementById('L' + id).remove();
+        calc();
+    }
+
+    window.onload = function () {
+        ajouterLigne();
+    };
+</script>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

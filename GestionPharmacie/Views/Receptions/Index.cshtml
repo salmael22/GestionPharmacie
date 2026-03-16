@@ -1,0 +1,56 @@
+﻿@model IEnumerable<GestionPharmacie.Models.Reception>
+@{
+    ViewData["Title"] = "Réceptions de Médicaments";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Historique des Réceptions</h1>
+        <a asp-action="Create" class="btn btn-success">➕ Nouvelle Réception</a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @Html.Raw(TempData["SuccessMessage"])
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Tableau -->
+    @if (Model.Any())
+    {
+        <table class="table table-striped table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th>Date</th>
+                    <th>Fournisseur</th>
+                    <th>Nb Médicaments</th>
+                    <th>Montant Total</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.DateReception.ToString("dd/MM/yyyy")</td>
+                        <td>@item.Fournisseur?.Nom</td>
+                        <td>@item.DetailsReception.Count médicament(s)</td>
+                        <td class="fw-bold text-success">@item.MontantTotal.ToString("N2") DH</td>
+                        <td>
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Détails</a>
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Supprimer</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="alert alert-info text-center">
+            <p class="mb-0">Aucune réception enregistrée. Créez votre première réception !</p>
+        </div>
+    }
+</div>

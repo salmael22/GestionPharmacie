@@ -1,0 +1,78 @@
+﻿@model IEnumerable<GestionPharmacie.Models.Vente>
+@{
+    ViewData["Title"] = "Historique des Ventes";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Historique des Ventes</h1>
+        <a asp-action="Create" class="btn btn-success">➕ Nouvelle Vente</a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @Html.Raw(TempData["SuccessMessage"])
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Filtres -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="card-title">Filtrer par Date</h5>
+            <form asp-controller="Ventes" asp-action="Index" method="get">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label for="DateDebut" class="form-label">Date de Début</label>
+                        <input type="date" name="DateDebut" class="form-control" value="@ViewBag.DateDebut" />
+                    </div>
+                    <div class="col-md-4">
+                        <label for="DateFin" class="form-label">Date de Fin</label>
+                        <input type="date" name="DateFin" class="form-control" value="@ViewBag.DateFin" />
+                    </div>
+                    <div class="col-md-4 d-flex align-items-end gap-2">
+                        <button type="submit" class="btn btn-primary flex-fill">Filtrer</button>
+                        <a asp-action="Index" class="btn btn-secondary flex-fill">Effacer</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Tableau -->
+    @if (Model.Any())
+    {
+        <table class="table table-striped table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th>Date</th>
+                    <th>Montant Total</th>
+                    <th>Vendeur</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.DateVente.ToString("dd/MM/yyyy")</td>
+                        <td>@item.MontantTotal.ToString("N2") DH</td>
+                        <td>@item.NomVendeur</td>
+                        <td>
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Détails</a>
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Modifier</a>
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Supprimer</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="alert alert-info text-center">
+            <p class="mb-0">Aucune vente trouvée. Créez votre première vente !</p>
+        </div>
+    }
+</div>

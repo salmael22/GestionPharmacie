@@ -1,0 +1,56 @@
+﻿@model GestionPharmacie.Models.Fournisseur
+
+@{
+    ViewData["Title"] = "Détails du Fournisseur";
+}
+
+<div class="container mt-5">
+    <h1 class="text-primary border-bottom pb-2">Détails du Fournisseur</h1>
+    <p class="lead">Informations complètes concernant : **@Model.Nom**</p>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-info text-white">
+            <h5 class="mb-0">Fiche Fournisseur</h5>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3 font-weight-bold text-muted">
+                    @Html.DisplayNameFor(model => model.Nom)
+                </dt>
+                <dd class="col-sm-9">
+                    <span class="fs-5">@Html.DisplayFor(model => model.Nom)</span>
+                </dd>
+
+                <dt class="col-sm-3 font-weight-bold text-muted">
+                    @Html.DisplayNameFor(model => model.Telephone)
+                </dt>
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.Telephone)
+                </dd>
+
+                <dt class="col-sm-3 font-weight-bold text-muted">
+                    @Html.DisplayNameFor(model => model.Email)
+                </dt>
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.Email)
+                </dd>
+
+                <dt class="col-sm-3 font-weight-bold text-muted">
+                    @Html.DisplayNameFor(model => model.Adresse)
+                </dt>
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.Adresse)
+                </dd>
+            </dl>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-warning me-3">
+            <i class="bi bi-pencil-square"></i> Modifier
+        </a>
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Retour à la Liste
+        </a>
+    </div>
+</div>

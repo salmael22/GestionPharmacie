@@ -1,0 +1,169 @@
+﻿@model GestionPharmacie.Models.ViewModels.CreerVenteViewModel
+@{
+    ViewData["Title"] = "Nouvelle Vente";
+    var medicaments = ViewBag.MedicamentsDisponibles as List<GestionPharmacie.Models.Medicament>;
+}
+
+<h1>🛒 Nouvelle Vente</h1>
+<hr />
+
+@if (medicaments == null || !medicaments.Any())
+{
+    <div class="alert alert-danger">
+        <h4>❌ Aucun médicament en stock !</h4>
+        <a asp-controller="Medicaments" asp-action="Index" class="btn btn-primary">Aller aux médicaments</a>
+    </div>
+}
+else
+{
+    <div class="alert alert-info">
+        ✅ <strong>@medicaments.Count médicament(s) disponible(s)</strong>
+    </div>
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @Html.Raw(TempData["ErrorMessage"])
+        </div>
+    }
+
+    <form asp-action="Create" method="post">
+
+        <!-- Informations vente -->
+        <div class="card mb-3">
+            <div class="card-header bg-primary text-white">
+                <h5>📋 Informations</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <label asp-for="DateVente"></label>
+                        <input asp-for="DateVente" class="form-control" type="date" />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="NomVendeur"></label>
+                        <input asp-for="NomVendeur" class="form-control" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MÉDICAMENTS - DYNAMIQUE -->
+        <div class="card mb-3">
+            <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">🏥 Sélection médicaments</h5>
+                <button type="button" class="btn btn-light btn-sm" onclick="ajouterLigne()">
+                    ➕ Ajouter un médicament
+                </button>
+            </div>
+            <div class="card-body" id="lignesMedicaments" style="max-height: 500px; overflow-y: auto;">
+                <!-- Les lignes seront ajoutées ici dynamiquement -->
+            </div>
+        </div>
+
+        <!-- Total -->
+        <div class="card mb-3 bg-light">
+            <div class="card-body">
+                <h3 class="text-end">TOTAL: <span id="totalGeneral" class="text-primary">0.00</span> DH</h3>
+            </div>
+        </div>
+
+        <!-- Boutons - avec margin-bottom pour éviter le chevauchement -->
+        <div class="mb-5 pb-3">
+            <button type="submit" class="btn btn-primary btn-lg">💾 Enregistrer</button>
+            <a asp-action="Index" class="btn btn-secondary btn-lg">❌ Annuler</a>
+        </div>
+    </form>
+
+    <script>
+        let compteurLignes = 0;
+        const medicamentsData = @Html.Raw(Json.Serialize(medicaments.Select(m => new
+            {
+                id = m.Id,
+                nom = m.NomCommercial,
+                prix = m.PrixVente,
+                stock = m.QuantiteStock
+            })));
+
+        // Ajouter la première ligne au chargement
+        window.onload = function () {
+            ajouterLigne();
+        };
+
+        function ajouterLigne() {
+            compteurLignes++;
+            const container = document.getElementById('lignesMedicaments');
+
+            const ligne = document.createElement('div');
+            ligne.className = 'row mb-3 p-2 border rounded ligne-medicament';
+            ligne.id = 'ligne-' + compteurLignes;
+
+            let optionsMedicaments = '<option value="">-- Choisir un médicament --</option>';
+            medicamentsData.forEach(m => {
+                optionsMedicaments += `<option value="${m.id}" data-prix="${m.prix}">${m.nom} - ${m.prix.toFixed(2)} DH (Stock: ${m.stock})</option>`;
+            });
+
+            ligne.innerHTML = `
+                                <div class="col-md-5">
+                                    <label>Médicament ${compteurLignes}</label>
+                                    <select name="MedicamentIds" class="form-select" onchange="calculer()">
+                                        ${optionsMedicaments}
+                                    </select>
+                                </div>
+                                <div class="col-md-2">
+                                    <label>Quantité</label>
+                                    <input type="number" name="Quantites" class="form-control" min="0" value="0" onchange="calculer()" />
+                                </div>
+                                <div class="col-md-3">
+                                    <label>Sous-total</label>
+                                    <input type="text" class="form-control total-ligne" readonly />
+                                </div>
+                                <div class="col-md-2 d-flex align-items-end">
+                                    <button type="button" class="btn btn-danger w-100" onclick="supprimerLigne(${compteurLignes})">
+                                        🗑️ Supprimer
+                                    </button>
+                                </div>
+                            `;
+
+            container.appendChild(ligne);
+        }
+
+        function supprimerLigne(id) {
+            const ligne = document.getElementById('ligne-' + id);
+            if (ligne) {
+                ligne.remove();
+                calculer();
+            }
+        }
+
+        function calculer() {
+            let total = 0;
+            const lignes = document.querySelectorAll('.ligne-medicament');
+
+            lignes.forEach((ligne) => {
+                const select = ligne.querySelector('select');
+                const qteInput = ligne.querySelector('input[type="number"]');
+                const totalInput = ligne.querySelector('.total-ligne');
+
+                const qte = parseInt(qteInput.value) || 0;
+
+                if (select.value && qte > 0) {
+                    const prix = parseFloat(select.options[select.selectedIndex].getAttribute('data-prix')) || 0;
+                    const sousTotal = prix * qte;
+                    totalInput.value = sousTotal.toFixed(2) + ' DH';
+                    total += sousTotal;
+                } else {
+                    totalInput.value = '';
+                }
+            });
+
+            document.getElementById('totalGeneral').textContent = total.toFixed(2);
+        }
+    </script>
+}
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

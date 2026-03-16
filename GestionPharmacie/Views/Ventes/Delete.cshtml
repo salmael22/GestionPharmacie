@@ -1,0 +1,42 @@
+﻿@model GestionPharmacie.Models.Vente
+@{
+    ViewData["Title"] = "Supprimer Vente";
+}
+
+<div class="container mt-4">
+    <h1 class="text-danger">🗑️ Supprimer la Vente</h1>
+    <hr />
+
+    <div class="alert alert-warning" role="alert">
+        <h5>⚠️ Êtes-vous sûr de vouloir supprimer cette vente ?</h5>
+        <p class="mb-0">Cette action est irréversible.</p>
+    </div>
+
+    <div class="card">
+        <div class="card-header bg-light">
+            <h5 class="mb-0">Détails de la Vente</h5>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Date de Vente</dt>
+                <dd class="col-sm-9">@Model.DateVente.ToString("dd/MM/yyyy")</dd>
+
+                <dt class="col-sm-3">Montant Total</dt>
+                <dd class="col-sm-9 fw-bold text-success">@Model.MontantTotal.ToString("N2") DH</dd>
+
+                <dt class="col-sm-3">Vendeur</dt>
+                <dd class="col-sm-9">@Model.NomVendeur</dd>
+            </dl>
+        </div>
+    </div>
+
+    <form asp-action="Delete" class="mt-4">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger btn-lg">
+            🗑️ Confirmer la Suppression
+        </button>
+        <a asp-action="Index" class="btn btn-secondary btn-lg">
+            ❌ Annuler
+        </a>
+    </form>
+</div>

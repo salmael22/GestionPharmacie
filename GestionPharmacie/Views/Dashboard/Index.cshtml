@@ -1,0 +1,266 @@
+﻿@model GestionPharmacie.Models.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Tableau de Bord - Statistiques";
+}
+
+<style>
+    .dashboard-card {
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        padding: 20px;
+        margin-bottom: 20px;
+        transition: transform 0.2s;
+    }
+    .dashboard-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .stat-value {
+        font-size: 2rem;
+        font-weight: bold;
+        margin: 10px 0;
+    }
+    .stat-label {
+        color: #6c757d;
+        font-size: 0.9rem;
+    }
+    .icon-box {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+    }
+    .alert-badge {
+        font-size: 0.75rem;
+        padding: 3px 8px;
+        border-radius: 12px;
+    }
+</style>
+
+<div class="container-fluid mt-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-4">📊 Tableau de Bord</h1>
+            <p class="text-muted">Vue d'ensemble de votre pharmacie - @DateTime.Now.ToString("dd MMMM yyyy")</p>
+        </div>
+    </div>
+
+    <!-- Statistiques principales -->
+    <div class="row">
+        <!-- Chiffre d'affaires total -->
+        <div class="col-lg-3 col-md-6">
+            <div class="dashboard-card bg-white">
+                <div class="icon-box bg-primary text-white">💰</div>
+                <div class="stat-label">CHIFFRE D'AFFAIRES TOTAL</div>
+                <div class="stat-value text-primary">@Model.ChiffreAffairesTotal.ToString("N2") DH</div>
+            </div>
+        </div>
+
+        <!-- CA Mois actuel -->
+        <div class="col-lg-3 col-md-6">
+            <div class="dashboard-card bg-white">
+                <div class="icon-box bg-success text-white">📈</div>
+                <div class="stat-label">CA CE MOIS</div>
+                <div class="stat-value text-success">@Model.ChiffreAffairesMoisActuel.ToString("N2") DH</div>
+                <small class="text-muted">@Model.NombreVentesMoisActuel ventes</small>
+            </div>
+        </div>
+
+        <!-- Nombre total de ventes -->
+        <div class="col-lg-3 col-md-6">
+            <div class="dashboard-card bg-white">
+                <div class="icon-box bg-info text-white">🛒</div>
+                <div class="stat-label">TOTAL VENTES</div>
+                <div class="stat-value text-info">@Model.NombreTotalVentes</div>
+            </div>
+        </div>
+
+        <!-- Valeur du stock -->
+        <div class="col-lg-3 col-md-6">
+            <div class="dashboard-card bg-white">
+                <div class="icon-box bg-warning text-white">📦</div>
+                <div class="stat-label">VALEUR DU STOCK</div>
+                <div class="stat-value text-warning">@Model.ValeurTotaleStock.ToString("N2") DH</div>
+                <small class="text-muted">@Model.NombreMedicaments médicaments</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alertes -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="dashboard-card bg-white">
+                <h4 class="mb-3">⚠️ Alertes et Notifications</h4>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="alert alert-danger">
+                            <strong>@Model.MedicamentsPerimes</strong> médicaments périmés
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="alert alert-warning">
+                            <strong>@Model.MedicamentsProchesPeremption</strong> proches de la péremption
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="alert alert-info">
+                            <strong>@Model.MedicamentsStockFaible</strong> en rupture de stock
+                        </div>
+                    </div>
+                </div>
+
+                @if (Model.ListeMedicamentsAlertes.Any())
+                {
+                    <h5 class="mt-3">Médicaments nécessitant une attention</h5>
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Médicament</th>
+                                    <th>Stock</th>
+                                    <th>Date Péremption</th>
+                                    <th>Alerte</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var med in Model.ListeMedicamentsAlertes)
+                                {
+                                    <tr>
+                                        <td>@med.NomCommercial</td>
+                                        <td>
+                                            <span class="badge @(med.QuantiteStock < 5 ? "bg-danger" : "bg-warning")">
+                                                @med.QuantiteStock unités
+                                            </span>
+                                        </td>
+                                        <td>@med.DatePeremption.ToString("dd/MM/yyyy")</td>
+                                        <td>
+                                            <span class="alert-badge @(med.TypeAlerte == "Périmé" ? "bg-danger text-white" : med.TypeAlerte == "Proche péremption" ? "bg-warning" : "bg-info text-white")">
+                                                @med.TypeAlerte
+                                            </span>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Top médicaments vendus -->
+    <div class="row mt-4">
+        <div class="col-lg-6">
+            <div class="dashboard-card bg-white">
+                <h4 class="mb-3">🏆 Top 5 Médicaments Vendus</h4>
+                @if (Model.TopMedicamentsVendus.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Médicament</th>
+                                    <th>Quantité</th>
+                                    <th>CA</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var med in Model.TopMedicamentsVendus)
+                                {
+                                    <tr>
+                                        <td>@med.NomMedicament</td>
+                                        <td><span class="badge bg-primary">@med.QuantiteTotaleVendue</span></td>
+                                        <td><strong>@med.ChiffreAffaires.ToString("N2") DH</strong></td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted">Aucune vente enregistrée</p>
+                }
+            </div>
+        </div>
+
+        <!-- Ventes par mois -->
+        <div class="col-lg-6">
+            <div class="dashboard-card bg-white">
+                <h4 class="mb-3">📅 Ventes des 6 Derniers Mois</h4>
+                @if (Model.VentesParMois.Any())
+                {
+                    <canvas id="chartVentesMois" style="max-height: 300px;"></canvas>
+                }
+                else
+                {
+                    <p class="text-muted">Aucune donnée disponible</p>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Liens rapides -->
+    <div class="row mt-4 mb-5">
+        <div class="col-12">
+            <div class="dashboard-card bg-light">
+                <h5>🔗 Accès Rapides</h5>
+                <div class="btn-group" role="group">
+                    <a href="@Url.Action("Index", "Ventes")" class="btn btn-outline-primary">Voir les Ventes</a>
+                    <a href="@Url.Action("Index", "Medicaments")" class="btn btn-outline-success">Gérer les Médicaments</a>
+                    <a href="@Url.Action("Index", "Fournisseurs")" class="btn btn-outline-info">Gérer les Fournisseurs</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Graphique des ventes par mois
+        @if (Model.VentesParMois.Any())
+        {
+            <text>
+                var ctx = document.getElementById('chartVentesMois').getContext('2d');
+                var chartVentes = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: [@Html.Raw(string.Join(",", Model.VentesParMois.Select(v => "'" + v.Mois + "'")))],
+                        datasets: [{
+                            label: 'Chiffre d\'affaires (DH)',
+                            data: [@Html.Raw(string.Join(",", Model.VentesParMois.Select(v => v.MontantTotal)))],
+                            borderColor: 'rgb(75, 192, 192)',
+                            backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                            tension: 0.3,
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        plugins: {
+                            legend: {
+                                display: true,
+                                position: 'top'
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+            </text>
+        }
+    </script>
+}@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}

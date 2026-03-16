@@ -1,0 +1,156 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - GestionPharmacie</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/GestionPharmacie.styles.css" asp-append-version="true" />
+    <style>
+        body {
+            margin: 0;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: 250px;
+            background: linear-gradient(180deg, #00C853 0%, #0099CC 100%);
+            padding: 20px 0;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-content {
+            flex: 1;
+            padding-bottom: 100px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px 20px;
+            transition: all 0.3s;
+        }
+
+            .sidebar a:hover {
+                background-color: rgba(255, 255, 255, 0.2);
+                padding-left: 30px;
+            }
+
+        .main-wrapper {
+            margin-left: 250px;
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-weight: bold;
+            text-align: center;
+            display: block;
+            margin-bottom: 30px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            padding-bottom: 15px;
+        }
+
+        /* Section déconnexion fixée en bas */
+        .logout-section {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 250px;
+            padding: 20px;
+            background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.2) 100%);
+        }
+
+        .user-info {
+            color: white;
+            text-align: center;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+            .user-info small {
+                display: block;
+                opacity: 0.9;
+                margin-bottom: 5px;
+            }
+
+            .user-info strong {
+                font-size: 16px;
+            }
+
+        /* Bouton déconnexion comme les autres boutons du menu */
+        .logout-section a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px 20px;
+            transition: all 0.3s;
+            background: rgba(255, 0, 0, 0.3);
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+            margin: 0;
+        }
+
+            .logout-section a:hover {
+                background: rgba(255, 0, 0, 0.5);
+                padding-left: 20px;
+                transform: scale(1.02);
+            }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-content">
+            <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">🏥 Pharma-MAX</a>
+            <a asp-area="" asp-controller="Home" asp-action="Index">🏠 Home</a>
+            <a asp-area="" asp-controller="Dashboard" asp-action="Index">📊 Dashboard</a>
+            <a asp-area="" asp-controller="Medicaments" asp-action="Index">💊 Inventaire Médicaments</a>
+            <a asp-area="" asp-controller="Fournisseurs" asp-action="Index">🚛 Gestion Fournisseurs</a>
+            <a asp-area="" asp-controller="Ventes" asp-action="Index">💰 Historique Ventes</a>
+            <a asp-area="" asp-controller="Receptions" asp-action="Index">📥 Réceptions</a>
+        </div>
+
+        <!-- SECTION DÉCONNEXION FIXÉE EN BAS -->
+        @if (Context.Session.GetString("IsLoggedIn") == "true")
+        {
+            <div class="logout-section">
+                <div class="user-info">
+                    <small>👤 Connecté en tant que</small>
+                    <strong>@Context.Session.GetString("Username")</strong>
+                </div>
+                <a asp-controller="Auth" asp-action="Logout">
+                    🚪 Déconnexion
+                </a>
+            </div>
+        }
+    </div>
+
+    <div class="main-wrapper">
+        <div class="container">
+            <main role="main" class="pb-3">
+                @RenderBody()
+            </main>
+        </div>
+        <footer class="border-top footer text-muted">
+            <div class="container">
+                &copy; 2025 - GestionPharmacie - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

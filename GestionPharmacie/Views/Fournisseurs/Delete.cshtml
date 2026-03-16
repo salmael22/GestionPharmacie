@@ -1,0 +1,65 @@
+﻿@model GestionPharmacie.Models.Fournisseur
+
+@{
+    ViewData["Title"] = "Supprimer le Fournisseur";
+}
+
+<div class="container mt-5">
+    <h1 class="text-danger border-bottom pb-2">Confirmer la Suppression</h1>
+
+    <div class="alert alert-danger" role="alert">
+        <h4 class="alert-heading">Êtes-vous certain de vouloir supprimer ce fournisseur ?</h4>
+        <p>Cette action est irréversible et retirera **@Model.Nom** de la liste des fournisseurs du système de gestion de la pharmacie.</p>
+        <hr>
+        <p class="mb-0 font-weight-bold">Veuillez vérifier les informations ci-dessous avant de confirmer.</p>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-danger text-white">
+            <h5 class="mb-0">Détails du Fournisseur à Supprimer</h5>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3 font-weight-bold">
+                    @Html.DisplayNameFor(model => model.Nom)
+                </dt>
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.Nom)
+                </dd>
+
+                <dt class="col-sm-3 font-weight-bold">
+                    @Html.DisplayNameFor(model => model.Telephone)
+                </dt>
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.Telephone)
+                </dd>
+
+                <dt class="col-sm-3 font-weight-bold">
+                    @Html.DisplayNameFor(model => model.Email)
+                </dt>
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.Email)
+                </dd>
+
+                <dt class="col-sm-3 font-weight-bold">
+                    @Html.DisplayNameFor(model => model.Adresse)
+                </dt>
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.Adresse)
+                </dd>
+            </dl>
+        </div>
+    </div>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <div class="d-flex justify-content-start">
+            <button type="submit" class="btn btn-danger btn-lg me-3">
+                <i class="bi bi-trash"></i> Confirmer la Suppression
+            </button>
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Annuler et Retourner à la Liste
+            </a>
+        </div>
+    </form>
+</div>

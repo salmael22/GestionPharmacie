@@ -1,0 +1,65 @@
+﻿@model GestionPharmacie.Models.Reception
+@{
+    ViewData["Title"] = "Supprimer Réception";
+}
+
+<h1>🗑️ Supprimer la réception</h1>
+
+<div class="alert alert-danger">
+    <h4>⚠️ Êtes-vous sûr de vouloir supprimer cette réception ?</h4>
+    <p><strong>Attention :</strong> Le stock des médicaments sera automatiquement diminué.</p>
+</div>
+
+<div class="card mb-3">
+    <div class="card-header bg-primary text-white">
+        <h5>Informations de la réception</h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <p><strong>Date :</strong> @Model.DateReception.ToString("dd/MM/yyyy")</p>
+                <p><strong>Fournisseur :</strong> @Model.Fournisseur?.Nom</p>
+                <p><strong>Numéro facture :</strong> @(Model.NumeroFacture ?? "N/A")</p>
+            </div>
+            <div class="col-md-6">
+                <p><strong>Nombre de médicaments :</strong> @Model.DetailsReception.Count</p>
+                <p><strong>Montant total :</strong> <span class="text-danger fs-4">@Model.MontantTotal.ToString("N2") DH</span></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-header bg-warning">
+        <h5>Médicaments concernés (le stock sera diminué)</h5>
+    </div>
+    <div class="card-body">
+        <table class="table table-sm">
+            <thead>
+                <tr>
+                    <th>Médicament</th>
+                    <th>Quantité à retirer du stock</th>
+                    <th>Prix achat</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var detail in Model.DetailsReception)
+                {
+                    <tr>
+                        <td>@detail.Medicament?.NomCommercial</td>
+                        <td><span class="badge bg-danger">-@detail.QuantiteRecue unités</span></td>
+                        <td>@detail.PrixAchat.ToString("N2") DH</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger btn-lg" onclick="return confirm('Confirmer la suppression ? Le stock sera mis à jour.')">
+        Confirmer la suppression
+    </button>
+    <a asp-action="Index" class="btn btn-secondary btn-lg">Annuler</a>
+</form>
